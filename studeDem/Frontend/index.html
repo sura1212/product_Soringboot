@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">SPRING BOOT REST API</p>
+      <h1>Student Management</h1>
+      <p class="subtitle">Add, search, update and manage student records.</p>
+    </div>
+    <span class="api-status" id="apiStatus">API: checking…</span>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">CREATE</p><h2>Add Student</h2></div>
+      </div>
+      <form id="addForm" class="form-grid">
+        <label>Student ID
+          <input type="number" id="addId" min="1" placeholder="e.g. 104" required>
+        </label>
+        <label>Student Name
+          <input type="text" id="addName" placeholder="Enter name" required>
+        </label>
+        <label>Department
+          <input type="text" id="addDep" placeholder="e.g. CSE" required>
+        </label>
+        <label>Age
+          <input type="number" id="addAge" min="1" placeholder="Enter age" required>
+        </label>
+        <button class="btn primary full" type="submit">Add Student</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">SEARCH</p><h2>Find Student by ID</h2></div>
+      </div>
+      <form id="searchForm" class="inline-form">
+        <input type="number" id="searchId" min="1" placeholder="Enter student ID" required>
+        <button class="btn primary" type="submit">Search</button>
+      </form>
+      <div id="searchResult" class="result-box empty">Search results will appear here.</div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">UPDATE</p><h2>Update Student</h2></div>
+      </div>
+      <form id="updateForm" class="form-grid">
+        <label>Student ID
+          <input type="number" id="updateId" min="1" placeholder="ID to update" required>
+        </label>
+        <label>Student Name
+          <input type="text" id="updateName" placeholder="New name" required>
+        </label>
+        <label>Department
+          <input type="text" id="updateDep" placeholder="New department" required>
+        </label>
+        <label>Age
+          <input type="number" id="updateAge" min="1" placeholder="New age" required>
+        </label>
+        <button class="btn primary full" type="submit">Update Student</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading table-heading">
+        <div><p class="eyebrow">RECORDS</p><h2>All Students</h2></div>
+        <button class="btn secondary" id="refreshBtn" type="button">Refresh List</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Name</th><th>Department</th><th>Age</th><th>Action</th></tr>
+          </thead>
+          <tbody id="studentTable">
+            <tr><td colspan="5" class="empty-cell">Click “Refresh List” to load students.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div id="message" class="message" role="status" aria-live="polite"></div>
+  </main>
+
+  <footer>Student Management System · HTML, CSS &amp; JavaScript</footer>
+  <script src="script.js"></script>
+</body>
+</html>
